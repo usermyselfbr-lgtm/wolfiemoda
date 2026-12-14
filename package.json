@@ -1,0 +1,13 @@
+{
+  "name": "wolfiemoda",
+  "private": true,
+  "type": "module",
+  "description": "Loja Wolfie: site estático (GitHub Pages) + funções serverless na pasta api/ (Vercel).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "mercadopago": "3.7.0"
+  }
+}

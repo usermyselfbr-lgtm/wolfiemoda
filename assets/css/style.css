@@ -1542,3 +1542,43 @@ img{max-width:100%}
 .wholesale-hint>[data-ic]{background:#6b4636;color:#fff}
 .wholesale-hint b{color:#6b4636}
 .wholesale-hint span{color:var(--ink-2)}
+
+/* ============================================================
+   28. CHECKOUT MERCADO PAGO (só aparece com WOLFIE_CHECKOUT_API)
+   ============================================================ */
+[data-mp-only]{display:none}
+.mp-on [data-mp-only]{display:revert}
+.mp-on form[data-mp-only]{display:block}
+.mp-on [data-mp-off]{display:none}
+.mp-on .mp-alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.mp{margin-top:14px;text-align:left}
+.mp h6{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b4636;margin-bottom:10px}
+.mp__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mp__f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.mp__f--full{grid-column:1/-1}
+.mp__f input{width:100%;box-sizing:border-box;font:400 16px/1.2 Poppins,system-ui,sans-serif;padding:11px 12px;border:1px solid #cfc7c0;border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+.mp__f input:focus{outline:2px solid #6b4636;outline-offset:1px;border-color:#6b4636}
+.mp > .mp__f{margin-top:12px}
+.mp__opts{border:0;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.mp__opts legend{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.mp__opts label{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;cursor:pointer}
+.mp__opts label:has(input:checked){border-color:var(--ink);background:#faf6f2}
+.mp__opts input{accent-color:#111;width:18px;height:18px;margin:0}
+.mp__opts small{margin-left:auto;color:var(--green);font-weight:600;font-size:12px}
+.mp__hint{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 0}
+.mp__err{background:#fdeef0;color:#a3172e;border-radius:6px;padding:10px 12px;font-size:13.5px;margin:0 0 10px}
+.mp button[disabled]{opacity:.6;cursor:wait}
+.mp__or{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 2px}
+.order{max-width:640px;margin:0 auto;padding:56px 20px 72px;text-align:center}
+.order__ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;font-size:30px;color:#fff;background:var(--ink)}
+.order__ic.ok{background:var(--green)}
+.order__ic.wait{background:#6b4636}
+.order__ic.err{background:#a3172e}
+.order h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,42px);line-height:1.1}
+.order p{font-size:15.5px;line-height:1.65;color:var(--ink-2);margin-top:12px}
+.order__box{border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:22px;text-align:left;font-size:14.5px;line-height:1.8}
+.order__pix{display:flex;gap:8px;margin-top:10px}
+.order__pix input{flex:1;min-width:0;font:13px/1.2 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:6px}
+.order__btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.order__btns a{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink)}
+.order__btns a.dark{background:var(--ink);color:#fff}

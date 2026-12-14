@@ -123,9 +123,45 @@
   <aside class="summary">
     <div class="summary__box">
       <div class="summary__row"><span>Total</span><b data-cart-total>R$ 0,00</b></div>
-      <a href="#" data-wpp-checkout><button class="btn-dark">FINALIZAR PELO WHATSAPP</button></a>
+      <form class="mp" id="mp-form" data-mp-only novalidate>
+        <h6>Pagar no site</h6>
+        <div class="mp__grid">
+          <label class="mp__f mp__f--full">Nome e sobrenome<input id="mp-nome" name="nome" autocomplete="name" required></label>
+          <label class="mp__f mp__f--full">E-mail<input id="mp-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="mp__f mp__f--full">WhatsApp com DDD<input id="mp-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required></label>
+          <label class="mp__f">CEP<input id="mp-cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></label>
+          <label class="mp__f">Número<input id="mp-num" name="numero" autocomplete="address-line2" required></label>
+          <label class="mp__f mp__f--full">Complemento (opcional)<input id="mp-comp" name="complemento"></label>
+        </div>
+        <fieldset class="mp__opts">
+          <legend>Entrega</legend>
+          <label><input type="radio" name="servico" value="pac" checked> PAC (Correios)</label>
+          <label><input type="radio" name="servico" value="sedex"> SEDEX (Correios)</label>
+          <label><input type="radio" name="servico" value="retirada"> Retirar na fábrica (só Goiânia)</label>
+        </fieldset>
+        <fieldset class="mp__opts">
+          <legend>Pagamento</legend>
+          <label><input type="radio" name="metodo" value="pix" checked> PIX <small>5% off no varejo</small></label>
+          <label><input type="radio" name="metodo" value="cartao"> Cartão de crédito <small>até 6x</small></label>
+          <label><input type="radio" name="metodo" value="boleto"> Boleto</label>
+        </fieldset>
+        <label class="mp__f mp__f--full">Cupom (opcional)<input id="mp-cupom" name="cupom" autocapitalize="characters" placeholder="WOLFIE10"></label>
+        <p class="mp__hint">O cupom vale no varejo e não soma com o desconto do PIX: fica o maior. O frete é calculado pelo CEP e aparece na tela do Mercado Pago.</p>
+        <p class="mp__err" id="mp-err" role="alert" hidden></p>
+        <button class="btn-dark" type="submit" id="mp-pay">PAGAR COM MERCADO PAGO</button>
+      </form>
+      <p class="mp__or" data-mp-only>ou</p>
+      <a href="#" data-wpp-checkout><button class="btn-dark mp-alt">FINALIZAR PELO WHATSAPP</button></a>
       <a href="colecao.html"><button class="btn-ghost">CONTINUAR COMPRANDO</button></a>
-      <div class="cart-how">
+      <div class="cart-how" data-mp-only>
+        <h6>Como funciona</h6>
+        <ol>
+          <li>Preencha seus dados e escolha entrega e pagamento. Você vai para o Mercado Pago, em ambiente seguro.</li>
+          <li>Pague com PIX, cartão em até 6x ou boleto. A confirmação aparece na tela e chega no seu e-mail.</li>
+          <li>Postamos em até 2 dias úteis após o pagamento e mandamos o código de rastreio pelo WhatsApp.</li>
+        </ol>
+      </div>
+      <div class="cart-how" data-mp-off>
         <h6>Como finalizar</h6>
         <ol>
           <li>Toque em "Finalizar pelo WhatsApp": o pedido chega para nós com número, itens e total.</li>
@@ -176,8 +212,10 @@
 </aside>
 
 <script defer src="assets/js/analytics.js?v=20261213"></script>
+<script src="assets/js/config.js?v=20261213"></script>
 <script defer src="assets/js/app.js?v=20261213"></script>
 <script defer src="assets/js/shop.js?v=20261213"></script>
 <script defer src="assets/js/frete.js?v=20261213"></script>
+<script defer src="assets/js/checkout-mp.js?v=20261213"></script>
 </body>
 </html>
