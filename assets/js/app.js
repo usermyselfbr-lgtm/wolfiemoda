@@ -20,14 +20,14 @@ const CATALOG = {
   'cropped-multiformas': {
     name:'CROPPED MULTIFORMAS', cat:'CROPPED', ref:'WF1002', ph:'g-stone', cor:'Branco',
     varejo:44.90, atacado:31.43, parc:3, peso:0.15,
-    cores:['Branco','Preto','Vinho'],
+    cores:['Branco','Preto','Vinho'], forro:'na frente',
     img:['assets/img/produtos/cropped-multiformas-1.jpg','assets/img/produtos/cropped-multiformas-2.jpg'],
     desc:'Cropped frente única de amarrar no pescoço, com decote V profundo e costas nuas. As tiras permitem várias amarrações: no pescoço, cruzada ou em laço. Malha poliamida com elastano e forro na frente.'
   },
   'body-manga-longa': {
     name:'BODY MANGA LONGA', cat:'BODY', ref:'WF1003', ph:'g-navy', cor:'Marinho',
     varejo:74.90, atacado:52.43, parc:6, peso:0.21,
-    cores:['Marinho','Preto','Off-white'],
+    cores:['Marinho','Preto','Off-white'], forro:'bojo removível',
     img:['assets/img/produtos/body-manga-longa-1.jpg','assets/img/produtos/body-manga-longa-2.jpg'],
     desc:'Body de manga longa com decote quadrado, alça larga e costas fechadas. Malha poliamida de segunda pele com elastano que veste justo sem apertar. Fechamento inferior com botões de pressão. Peça-base para o dia a dia e para a noite.'
   },
@@ -46,6 +46,11 @@ const CATALOG = {
     desc:'Body de manga longa com decote canoa na frente e costas totalmente abertas, com tira fina de amarração na lombar. Malha poliamida de segunda pele com elastano. Fechamento inferior com botões de pressão. Discreto de frente, impactante de costas.'
   }
 };
+
+/* Avaliações de clientes: SÓ avaliações reais, com autorização da cliente.
+   Formato: {nome:'Ana S.', cidade:'Goiânia/GO', nota:5, texto:'...', produto:'body-basic'}
+   Com a lista vazia, a seção de avaliações não aparece no site. */
+const REVIEWS = [];
 
 const META_ATACADO = 12;          // peças variadas para liberar preço de fábrica
 const FRETE_GRATIS = 399.90;      // varejo
@@ -277,6 +282,8 @@ function initPDP(){
     desc.innerHTML = desc.innerHTML
       .replace(/(<h4>Detalhes do design:<\/h4>)[\s\S]*?(<br><br>)/, `$1\n        ${p.desc}\n        $2`)
       .replace(/WF\d{4}/, p.ref);
+    const forro = $('[data-forro]', desc);
+    if(forro) p.forro ? forro.innerHTML = `<b>Forro:</b> ${p.forro}.<br>` : forro.remove();
   }
   $('.gal__thumbs').innerHTML = p.img.map((src,i) => `<div class="ph grain ${p.ph}${i?'':' is-on'}"><img src="${src}" alt="${p.name} — foto ${i+1}"></div>`).join('');
   $('.gal__stage .ph').outerHTML = `<div class="ph grain shine ${p.ph}"><img src="${p.img[0]}" alt="${p.name}"></div>`;
@@ -600,6 +607,19 @@ function initCheckout(){
   });
 }
 
+/* ---------- 11b. avaliações reais (seção some se REVIEWS estiver vazio) ---------- */
+function initReviews(){
+  const sec = $('#avaliacoes'), list = $('#reviews-list');
+  if(!sec || !list || !REVIEWS.length) return;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  list.innerHTML = REVIEWS.map(r => `<article class="review">
+    <div class="review__stars" aria-label="${r.nota} de 5 estrelas">${'★'.repeat(r.nota)}${'☆'.repeat(5 - r.nota)}</div>
+    <p>${esc(r.texto)}</p>
+    <b>${esc(r.nome)}</b><small>${esc(r.cidade || '')}${r.produto && CATALOG[r.produto] ? ' · ' + CATALOG[r.produto].name : ''}</small>
+  </article>`).join('');
+  sec.hidden = false;
+}
+
 /* ---------- 12. modal de política ao abrir o carrinho ---------- */
 function initPolicy(){
   const m = $('#policy');
@@ -652,7 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initIcons(); initAtmosphere();
   initDrawer(); initHero(); initPDP(); initGallery(); initOptions(); initSizes();
   initAcc(); initModals(); initBuy(); initFloats(); initSearch();
-  Cart.paint(); renderCart(); initPolicy(); initCheckout();
+  Cart.paint(); renderCart(); initPolicy(); initCheckout(); initReviews();
 });
 
 window.WolfieCart = Cart;

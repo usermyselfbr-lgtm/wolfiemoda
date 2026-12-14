@@ -1410,3 +1410,135 @@ img{max-width:100%}
   .hl__ring{width:70px;height:70px}
   .hl__i b{font-size:11px}
 }
+
+/* ============================================================
+   25. BANNER DE CAMPANHA (hb) — foto do produto, texto curto, CTA para a coleção
+   ============================================================ */
+.hb{background:#f3e6da;padding-block:0}
+.hb__in{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr) minmax(0,.62fr);
+  gap:18px;align-items:end;max-width:var(--wrap);margin-inline:auto;padding:36px 20px 28px}
+.hb__copy{grid-column:1;grid-row:1;align-self:center;padding-right:12px}
+.hb__media{position:relative;display:block;border-radius:12px;overflow:hidden;background:#e9dccf;aspect-ratio:4/5}
+.hb__media img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .8s ease}
+.hb__media:hover img{transform:scale(1.03)}
+.hb__media--2{aspect-ratio:3/4;margin-bottom:46px}
+.hb__tag{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:6px;padding:8px 12px;
+  font-size:12.5px;color:var(--ink-2);display:flex;gap:6px;align-items:baseline}
+.hb__tag b{color:var(--ink);font-weight:600}
+.hb__eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#6b4636;margin-bottom:14px}
+.hb__title{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(38px,4.6vw,64px);
+  line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
+.hb__title em{font-style:italic;color:#6b4636}
+.hb__sub{font-size:16.5px;line-height:1.55;color:var(--ink-2);max-width:34ch;margin-top:16px}
+.hb__ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hb__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:99px;
+  background:var(--ink);color:#fff;border:1.5px solid var(--ink);font-size:13px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.hb__btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(17,17,17,.22)}
+.hb__btn--ghost{background:transparent;color:var(--ink)}
+.hb__btn--ghost:hover{background:var(--ink);color:#fff}
+.hb__link{display:inline-block;margin-top:18px;font-size:13.5px;font-weight:600;color:#6b4636;text-decoration:underline;
+  text-underline-offset:3px}
+.hb__proof{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding-block:14px;font-size:13px;
+  color:var(--ink-2);border-top:1px solid rgba(107,70,54,.15)}
+.hb__proof li{display:flex;align-items:center;gap:7px}
+.hb__proof svg{width:16px;height:16px;color:#6b4636}
+
+@media (max-width:900px){
+  .hb__in{display:block;padding:0}
+  .hb__media{border-radius:0;aspect-ratio:auto;height:min(74svh,640px)}
+  .hb__media img{object-position:50% 18%}
+  .hb__media::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(17,12,9,.35) 55%,rgba(17,12,9,.78) 100%)}
+  .hb__media--2{display:none}
+  .hb__tag{top:14px;bottom:auto;left:14px;z-index:2}
+  .hb__copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 22px;z-index:2;pointer-events:none}
+  .hb__copy a{pointer-events:auto}
+  .hb__eyebrow{color:#f3e6da;margin-bottom:8px}
+  .hb__title{color:#fff;font-size:42px}
+  .hb__title em{color:#f3e6da}
+  .hb__sub{color:rgba(255,255,255,.9);font-size:15px;margin-top:8px}
+  .hb__ctas{margin-top:16px;gap:10px;flex-wrap:nowrap}
+  .hb__btn{flex:1 1 0;min-height:50px;padding:0 12px;font-size:12.5px;background:#fff;color:var(--ink);border-color:#fff}
+  .hb__btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.85)}
+  .hb__link{color:#f3e6da;margin-top:12px;font-size:13px}
+  .hb__proof{justify-content:flex-start;gap:8px 16px;font-size:12.5px;padding-inline:20px;border-top:0}
+}
+
+/* ============================================================
+   26. CONSISTÊNCIA DA MARCA — preto para ação, caramelo para marca,
+       verde escuro só para economia (PIX, atacado, frete grátis)
+   ============================================================ */
+:root{
+  --brand:#6b4636; --brand-soft:#f3e6da;
+  --green:#0b7a3d;
+  --grad-brand:linear-gradient(90deg,#6b4636,#6b4636);
+  --rainbow:none;
+}
+.rainbow{height:1px;background:var(--line);animation:none}
+.rainbow::after{display:none}
+.progress{background:#6b4636}
+.badge{background:#6b4636;box-shadow:none;color:#fff}
+.btn-pill,.cta-buy{background:var(--ink);color:#fff}
+.btn-pill:hover,.cta-buy:hover{background:#000}
+.coupon-tab{background:var(--ink);box-shadow:0 8px 24px rgba(17,17,17,.25)}
+.card__quick:hover{background:var(--ink)}
+.card:hover .card__name,.circle:hover b,.drop a:hover,.footer li a:hover,.infinite span:hover{color:#6b4636}
+.card__col .lock{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--green)}
+.footer .wpp{color:var(--ink)}
+.price-main{color:var(--ink)}
+.ship a{color:var(--ink);text-decoration:underline}
+.ship b{color:var(--ink)}
+.cep-link{color:#6b4636}
+.gal__thumbs .ph.is-on{outline-color:var(--ink);box-shadow:none}
+.wholesale{background:#faf4ef;border-color:#ead9cb}
+.wholesale__ic,.wholesale__count{background:#6b4636}
+.bar i{background:#6b4636}
+.wholesale.is-done .wholesale__ic,.wholesale.is-done .wholesale__count,.wholesale.is-done .bar i{background:var(--green);color:#fff}
+.pix-pill{display:none}
+
+/* ============================================================
+   27. COMO COMPRAR + ONDE ESTAMOS + AVALIAÇÕES
+   ============================================================ */
+.how{padding-block:56px;background:#faf6f2}
+.how__steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;counter-reset:st}
+.how__steps li{background:#fff;border:1px solid #ead9cb;border-radius:8px;padding:20px 18px;counter-increment:st}
+.how__steps li::before{content:counter(st);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-bottom:12px}
+.how__steps b{display:block;font-size:14.5px;margin-bottom:6px}
+.how__steps span{font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.how__pay{margin-top:18px;font-size:13.5px;color:var(--ink-2)}
+.how__pay b{color:var(--ink)}
+.home-trust{padding-block:48px}
+.home-trust__in{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.home-trust h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.1}
+.home-trust h2 em{color:#6b4636}
+.home-trust p{font-size:15px;line-height:1.65;color:var(--ink-2);margin-top:12px;max-width:52ch}
+.home-trust__card{border:1px solid var(--line);border-radius:8px;padding:22px;font-size:14px;line-height:1.7}
+.home-trust__card h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6b4636;margin-bottom:8px}
+.home-trust__card a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.reviews[hidden]{display:none}
+.reviews{padding-block:48px}
+.reviews__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:22px}
+.review{border:1px solid var(--line);border-radius:8px;padding:20px}
+.review__stars{color:#6b4636;letter-spacing:2px;font-size:14px}
+.review p{font-size:14px;line-height:1.6;margin-top:8px;color:var(--ink-2)}
+.review b{display:block;margin-top:10px;font-size:13px}
+.review small{color:var(--muted)}
+.cart-how{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-top:14px;font-size:13px;line-height:1.6;
+  color:var(--ink-2)}
+.cart-how h6{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b4636;margin-bottom:6px}
+.cart-how ol{padding-left:18px;list-style:decimal}
+@media (max-width:900px){
+  .how__steps{grid-template-columns:1fr 1fr}
+  .home-trust__in{grid-template-columns:1fr}
+}
+@media (max-width:520px){ .how__steps{grid-template-columns:1fr} }
+/* atacado em caramelo (antes laranja/âmbar) */
+.wholesale__txt b{color:#6b4636}
+.wholesale__txt b i{color:var(--ink)}
+.wholesale__txt span{color:var(--ink-2)}
+.wholesale-hint{background:#faf4ef;border:1px solid #ead9cb}
+.wholesale-hint>[data-ic]{background:#6b4636;color:#fff}
+.wholesale-hint b{color:#6b4636}
+.wholesale-hint span{color:var(--ink-2)}
