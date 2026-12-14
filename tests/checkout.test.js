@@ -20,7 +20,6 @@ test('preços e pesos do servidor iguais ao CATALOG do site', () => {
     const s = CATALOGO[id];
     assert.equal(s.ref, p.ref, id);
     assert.equal(s.varejo, p.varejo, id);
-    assert.equal(s.atacado, p.atacado, id);
     assert.equal(s.peso, p.peso, id);
     assert.deepEqual(s.cores, JSON.parse(JSON.stringify(p.cores)), id);
   }
@@ -41,7 +40,6 @@ test('varejo no cartão: preço cheio + frete PAC Sudeste', () => {
   assert.equal(c.subtotal, 54.90);
   assert.equal(c.frete.preco, 19.90);
   assert.equal(c.total, 74.80);
-  assert.equal(c.atacado, false);
 });
 
 test('PIX dá 5% no varejo', () => {
@@ -51,11 +49,11 @@ test('PIX dá 5% no varejo', () => {
   assert.equal(c.descontoPix, 7.48);
 });
 
-test('12 peças variadas: preço de atacado e sem desconto extra no PIX', () => {
+test('12 peças continuam no preço de varejo (a loja não vende no atacado)', () => {
   const c = calcularPedido({ itens: [item('body-basic', 6), item('cropped-manguinha', 6, 'P')], metodo: 'pix', servico: 'pac', uf: 'BA', cidade: 'Salvador' });
-  assert.equal(c.atacado, true);
-  assert.equal(c.subtotal, 419.16);                    // 6×38,43 + 6×31,43
-  assert.equal(c.descontoPix, 0);
+  assert.equal('atacado' in c, false);
+  assert.equal(c.subtotalCheio, 598.80);               // 6×54,90 + 6×44,90
+  assert.equal(c.subtotal, 568.80);                    // 6×52,15 + 6×42,65 no PIX
   assert.equal(c.frete.preco, 0);                      // acima de R$ 399,90 o PAC é grátis
 });
 
@@ -93,12 +91,11 @@ test('dados da cliente são validados', () => {
   assert.equal(c.telefone, '62999990000');
 });
 
-test('cupom WOLFIE10: 10% no varejo, não soma com PIX, não vale no atacado', () => {
+test('cupom WOLFIE10: 10%, não soma com PIX', () => {
   const cartao = calcularPedido({ itens: [item('body-basic', 1)], metodo: 'cartao', servico: 'pac', uf: 'SP', cidade: 'SP', cupom: 'wolfie10' });
   assert.equal(cartao.subtotal, 49.41);                // 54,90 × 0,90
   const pix = calcularPedido({ itens: [item('body-basic', 1)], metodo: 'pix', servico: 'pac', uf: 'SP', cidade: 'SP', cupom: 'WOLFIE10' });
   assert.equal(pix.subtotal, 49.41);                   // vale o maior desconto (10%), não 14,5%
-  assert.throws(() => calcularPedido({ itens: [item('body-basic', 12)], metodo: 'pix', servico: 'pac', uf: 'SP', cidade: 'SP', cupom: 'WOLFIE10' }), /atacado/);
   assert.throws(() => calcularPedido({ itens: [item('body-basic', 1)], metodo: 'pix', servico: 'pac', uf: 'SP', cidade: 'SP', cupom: 'GRATIS' }), /inválido/);
 });
 

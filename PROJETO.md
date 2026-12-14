@@ -1,5 +1,8 @@
 # Wolfie — histórico do projeto
 
+> **Atualização 14/12/2026:** a Wolfie não vende no atacado. Preço de atacado, meta de 12 peças e barra de atacado foram removidos do site e do checkout. Os trechos sobre atacado abaixo são históricos.
+
+
 Registro da análise de mercado, das decisões técnicas e da construção da loja.
 Documento de handoff: quem pegar o projeto depois entende **o que foi feito e por quê**.
 

@@ -2,28 +2,26 @@
    WOLFIE — regras da loja usadas pelo checkout (lado do servidor)
    --------------------------------------------------------------------------
    O navegador nunca define preço. Tudo que vai para o Mercado Pago é
-   recalculado aqui: preço de varejo ou atacado, desconto do PIX, frete.
+   recalculado aqui: preço, desconto do PIX ou cupom, frete.
 
    ATENÇÃO: estes valores espelham assets/js/app.js (CATALOG) e
    assets/js/frete.js (TABELA). O teste `npm test` falha se divergirem.
    ========================================================================== */
 
-export const META_ATACADO = 12;          // peças variadas para preço de fábrica
-export const DESCONTO_PIX = 0.05;        // só no varejo, igual ao site
+export const DESCONTO_PIX = 0.05;        // igual ao site
 export const FRETE_GRATIS_A_PARTIR = 399.90;
 export const PESO_EMBALAGEM = 0.05;      // kg
 export const TAMANHOS = ['P', 'M', 'G', 'GG'];
 
-/* Cupons: valem só no varejo ("exceto promoções" e atacado, como diz o site).
-   Não somam com o PIX: vale o maior desconto. */
+/* Cupons: não somam com o PIX: vale o maior desconto. */
 export const CUPONS = { WOLFIE10: 0.10 };
 
 export const CATALOGO = {
-  'body-basic':          { ref: 'WF1001', nome: 'Body Basic',          varejo: 54.90, atacado: 38.43, peso: 0.18, cores: ['Azul bebê', 'Preto', 'Off-white', 'Nude'] },
-  'cropped-multiformas': { ref: 'WF1002', nome: 'Cropped Multiformas', varejo: 44.90, atacado: 31.43, peso: 0.15, cores: ['Branco', 'Preto', 'Vinho'] },
-  'body-manga-longa':    { ref: 'WF1003', nome: 'Body Manga Longa',    varejo: 74.90, atacado: 52.43, peso: 0.21, cores: ['Marinho', 'Preto', 'Off-white'] },
-  'cropped-manguinha':   { ref: 'WF1004', nome: 'Cropped Manguinha',   varejo: 44.90, atacado: 31.43, peso: 0.16, cores: ['Vermelho', 'Preto', 'Nude'] },
-  'body-costas-livres':  { ref: 'WF1005', nome: 'Body Costas Livres',  varejo: 74.90, atacado: 52.43, peso: 0.18, cores: ['Pêssego', 'Preto', 'Off-white'] }
+  'body-basic':          { ref: 'WF1001', nome: 'Body Basic',          varejo: 54.90, peso: 0.18, cores: ['Azul bebê', 'Preto', 'Off-white', 'Nude'] },
+  'cropped-multiformas': { ref: 'WF1002', nome: 'Cropped Multiformas', varejo: 44.90, peso: 0.15, cores: ['Branco', 'Preto', 'Vinho'] },
+  'body-manga-longa':    { ref: 'WF1003', nome: 'Body Manga Longa',    varejo: 74.90, peso: 0.21, cores: ['Marinho', 'Preto', 'Off-white'] },
+  'cropped-manguinha':   { ref: 'WF1004', nome: 'Cropped Manguinha',   varejo: 44.90, peso: 0.16, cores: ['Vermelho', 'Preto', 'Nude'] },
+  'body-costas-livres':  { ref: 'WF1005', nome: 'Body Costas Livres',  varejo: 74.90, peso: 0.18, cores: ['Pêssego', 'Preto', 'Off-white'] }
 };
 
 const REGIOES = {
@@ -81,20 +79,18 @@ export function calcularPedido({ itens, metodo, servico, uf, cidade, cupom }) {
   if (!['pix', 'cartao', 'boleto'].includes(metodo)) throw new Error('Escolha a forma de pagamento.');
 
   const pecas = lista.reduce((s, i) => s + i.qty, 0);
-  const atacado = pecas >= META_ATACADO;
   const codigo = String(cupom || '').trim().toUpperCase();
   if (codigo && !CUPONS[codigo]) throw new Error('Cupom inválido.');
-  if (codigo && atacado) throw new Error('Cupons não valem para o preço de atacado.');
-  const desconto = atacado ? 0 : Math.max(metodo === 'pix' ? DESCONTO_PIX : 0, codigo ? CUPONS[codigo] : 0);
+  const desconto = Math.max(metodo === 'pix' ? DESCONTO_PIX : 0, codigo ? CUPONS[codigo] : 0);
 
   const linhas = lista.map(i => {
     const p = CATALOGO[i.id];
-    const cheio = atacado ? p.atacado : p.varejo;
+    const cheio = p.varejo;
     const unitario = desconto ? centavos(cheio * (1 - desconto)) : cheio;
     return { ...i, ref: p.ref, nome: p.nome, unitario, total: centavos(unitario * i.qty), cheio };
   });
 
-  const subtotalCheio = centavos(lista.reduce((s, i) => s + (atacado ? CATALOGO[i.id].atacado : CATALOGO[i.id].varejo) * i.qty, 0));
+  const subtotalCheio = centavos(lista.reduce((s, i) => s + CATALOGO[i.id].varejo * i.qty, 0));
   const subtotal = centavos(linhas.reduce((s, l) => s + l.total, 0));
   const pesoKg = lista.reduce((s, i) => s + CATALOGO[i.id].peso * i.qty, 0) + PESO_EMBALAGEM;
 
@@ -103,7 +99,7 @@ export function calcularPedido({ itens, metodo, servico, uf, cidade, cupom }) {
   if (!frete) throw new Error(servico === 'retirada' ? 'Retirada na fábrica só para endereços de Goiânia.' : 'Escolha a forma de entrega.');
 
   return {
-    linhas, pecas, atacado, metodo, cupom: codigo || null, desconto,
+    linhas, pecas, metodo, cupom: codigo || null, desconto,
     subtotalCheio, descontoPix: centavos(subtotalCheio - subtotal), subtotal,
     frete, total: centavos(subtotal + frete.preco), pesoKg: centavos(pesoKg)
   };

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261214">
-<meta name="description" content="Complete 12 peças variadas e libere o preço de fábrica.">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214b">
+<meta name="description" content="Sua sacola Wolfie: 5% off no PIX, até 6x sem juros e frete grátis no PAC acima de R$ 399,90.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#16120F">
 <meta name="author" content="Wolfie">
@@ -22,24 +22,24 @@
 <meta property="og:site_name" content="Wolfie">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Meu carrinho — Wolfie">
-<meta property="og:description" content="Complete 12 peças variadas e libere o preço de fábrica.">
+<meta property="og:description" content="Sua sacola Wolfie: 5% off no PIX, até 6x sem juros e frete grátis no PAC acima de R$ 399,90.">
 <meta property="og:url" content="https://wolfiemoda.com/carrinho.html">
 <meta property="og:image" content="https://wolfiemoda.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meu carrinho — Wolfie">
-<meta name="twitter:description" content="Complete 12 peças variadas e libere o preço de fábrica.">
+<meta name="twitter:description" content="Sua sacola Wolfie: 5% off no PIX, até 6x sem juros e frete grátis no PAC acima de R$ 399,90.">
 <meta name="twitter:image" content="https://wolfiemoda.com/assets/og.jpg">
 </head>
 <body>
 
 <div class="topbar">
   <div class="track">
-    <span><b>FRETE GRÁTIS</b> (PAC) PARA COMPRAS ACIMA DE R$ 399,90 <b>(VAREJO)</b></span>
-    <span><b>ATACADO:</b> PREÇO DE FÁBRICA ACIMA DE 12 PEÇAS VARIADAS</span>
-    <span><b>FRETE GRÁTIS</b> (PAC) PARA COMPRAS ACIMA DE R$ 399,90 <b>(VAREJO)</b></span>
-    <span><b>ATACADO:</b> PREÇO DE FÁBRICA ACIMA DE 12 PEÇAS VARIADAS</span>
+    <span><b>FRETE GRÁTIS</b> (PAC) PARA COMPRAS ACIMA DE R$ 399,90</span>
+    <span><b>5% OFF</b> NO PIX · ATÉ <b>6X SEM JUROS</b> NO CARTÃO</span>
+    <span><b>FRETE GRÁTIS</b> (PAC) PARA COMPRAS ACIMA DE R$ 399,90</span>
+    <span><b>5% OFF</b> NO PIX · ATÉ <b>6X SEM JUROS</b> NO CARTÃO</span>
   </div>
 </div>
 
@@ -78,7 +78,6 @@
       <div class="nav__item"><a href="colecao.html?q=cropped">Cropped <svg width="10" height="10" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none"><path d="M6 9l6 6 6-6"/></svg></a>
         <div class="drop"><a href="produto.html?p=cropped-multiformas">Cropped Multiformas</a><a href="produto.html?p=cropped-manguinha">Cropped Manguinha</a></div>
       </div>
-      <div class="nav__item"><a href="index.html#atacado">Atacado</a></div>
       <div class="nav__item"><a href="sobre.html">Sobre a Wolfie</a></div>
     </div>
   </div>
@@ -89,19 +88,6 @@
   <div>
     <h1>Meu carrinho</h1>
 
-    <!-- barra de progresso do atacado -->
-    <div class="wholesale" id="wholesale">
-      <span class="wholesale__count" id="w-count">0/12</span>
-      <div class="wholesale__top">
-        <span class="wholesale__ic" data-ic="cart"></span>
-        <div class="wholesale__txt">
-          <b id="w-txt">Faltam <i>12 peças</i> para atacado</b>
-          <span id="w-sub">Adicione mais itens e economize!</span>
-        </div>
-      </div>
-      <div class="bar"><i id="w-bar"></i></div>
-      <div class="wholesale__meta"><span id="w-now">0 peças</span><span>Meta: 12 peças</span></div>
-    </div>
 
     <div class="cart-list">
       <div class="cart-list__h">Produto</div>
@@ -141,12 +127,12 @@
         </fieldset>
         <fieldset class="mp__opts">
           <legend>Pagamento</legend>
-          <label><input type="radio" name="metodo" value="pix" checked> PIX <small>5% off no varejo</small></label>
+          <label><input type="radio" name="metodo" value="pix" checked> PIX <small>5% off</small></label>
           <label><input type="radio" name="metodo" value="cartao"> Cartão de crédito <small>até 6x</small></label>
           <label><input type="radio" name="metodo" value="boleto"> Boleto</label>
         </fieldset>
         <label class="mp__f mp__f--full">Cupom (opcional)<input id="mp-cupom" name="cupom" autocapitalize="characters" placeholder="WOLFIE10"></label>
-        <p class="mp__hint">O cupom vale no varejo e não soma com o desconto do PIX: fica o maior. O frete é calculado pelo CEP e aparece na tela do Mercado Pago.</p>
+        <p class="mp__hint">O cupom não soma com o desconto do PIX: fica o maior. O frete é calculado pelo CEP e aparece na tela do Mercado Pago.</p>
         <p class="mp__err" id="mp-err" role="alert" hidden></p>
         <button class="btn-dark" type="submit" id="mp-pay">PAGAR COM MERCADO PAGO</button>
       </form>
@@ -189,7 +175,7 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p class="legal" style="margin-top:24px">® <b>WOLFIE</b> – 2026 Preços e condições de pagamento exclusivos para compras via internet. Os descontos e promoções não são válidos para clientes atacadistas.
+    <p class="legal" style="margin-top:24px">® <b>WOLFIE</b> – 2026 Preços e condições de pagamento exclusivos para compras via internet.
     <span class="cnpj">© Wolfie · Rua C-500 N31, Setor Centro Oeste, Goiânia/GO · CEP 74550-050 · WhatsApp +55 62 98408-8708 · contato@wolfie.com.br · <a href="sobre.html#troca" style="text-decoration:underline">Troca e devolução</a></span></p>
   </div>
 </footer>
@@ -204,18 +190,17 @@
     <a href="colecao.html">Catálogo completo <span>›</span></a>
     <a href="colecao.html?q=body">Bodies <span>›</span></a>
     <a href="colecao.html?q=cropped">Croppeds <span>›</span></a>
-    <a href="index.html#atacado">Comprar no atacado <span>›</span></a>
     <a href="sobre.html">Sobre a Wolfie <span>›</span></a>
     <a href="sobre.html#troca">Troca e devolução <span>›</span></a>
     <a href="https://wa.me/5562984088708" target="_blank" rel="noopener noreferrer">Falar no WhatsApp <span>›</span></a>
   </div>
 </aside>
 
-<script defer src="assets/js/analytics.js?v=20261214"></script>
-<script src="assets/js/config.js?v=20261214"></script>
-<script defer src="assets/js/app.js?v=20261214"></script>
-<script defer src="assets/js/shop.js?v=20261214"></script>
-<script defer src="assets/js/frete.js?v=20261214"></script>
-<script defer src="assets/js/checkout-mp.js?v=20261214"></script>
+<script defer src="assets/js/analytics.js?v=20261214b"></script>
+<script src="assets/js/config.js?v=20261214b"></script>
+<script defer src="assets/js/app.js?v=20261214b"></script>
+<script defer src="assets/js/shop.js?v=20261214b"></script>
+<script defer src="assets/js/frete.js?v=20261214b"></script>
+<script defer src="assets/js/checkout-mp.js?v=20261214b"></script>
 </body>
 </html>

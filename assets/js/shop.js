@@ -1,7 +1,7 @@
 /* ==========================================================================
    WOLFIE — camada de conversão
    Mini-carrinho em gaveta, barra fixa de compra, validação de tamanho,
-   filtros da vitrine e metas de frete grátis / atacado.
+   filtros da vitrine e meta de frete grátis.
    Padrões usados pelas grandes de moda (Zara, Amaro, Farfetch, Renner).
    Depende de app.js (WolfieCart, WolfieCatalog, WolfieIcons).
    ========================================================================== */
@@ -14,11 +14,10 @@ const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
 const cat = () => window.WolfieCatalog || {};
 const cart = () => window.WolfieCart;
 
-const META_ATACADO = () => window.WOLFIE_META_ATACADO || 12;
 const FRETE_GRATIS = 399.90;
 
 /* ==========================================================================
-   1. MINI-CARRINHO — abre ao adicionar, com metas de frete e atacado
+   1. MINI-CARRINHO — abre ao adicionar, com a meta de frete grátis
    ========================================================================== */
 const Mini = {
   el: null,
@@ -40,9 +39,6 @@ const Mini = {
       </div>
       <div class="mini__goals">
         <div class="goal" data-goal="frete">
-          <b></b><div class="track2"><i></i></div>
-        </div>
-        <div class="goal" data-goal="atacado">
           <b></b><div class="track2"><i></i></div>
         </div>
       </div>
@@ -90,21 +86,12 @@ const Mini = {
       : `Faltam <i>${brl(faltaFrete)}</i> para frete grátis`;
     $('.track2 i', g1).style.width = Math.min(100, total / FRETE_GRATIS * 100) + '%';
 
-    // meta 2 — preço de atacado
-    const meta = META_ATACADO(), faltaAtacado = Math.max(0, meta - pecas);
-    const g2 = $('[data-goal="atacado"]', this.el);
-    g2.classList.toggle('is-done', faltaAtacado === 0 && pecas > 0);
-    $('b', g2).innerHTML = faltaAtacado === 0 && pecas > 0
-      ? '✓ Preço de fábrica aplicado'
-      : `Faltam <i>${faltaAtacado} ${faltaAtacado === 1 ? 'peça' : 'peças'}</i> para preço de fábrica`;
-    $('.track2 i', g2).style.width = Math.min(100, pecas / meta * 100) + '%';
 
     // itens
     const lista = $('[data-mini-list]', this.el);
-    const atacado = pecas >= meta;
     lista.innerHTML = itens.length ? itens.map((it, idx) => {
       const p = cat()[it.id]; if(!p) return '';
-      const preco = (atacado ? p.atacado : p.varejo) * it.qty;
+      const preco = p.varejo * it.qty;
       return `<div class="mini__i">
         <div class="ph grain ${p.ph}">${p.img ? `<img src="${p.img[0]}" alt="">` : ""}</div>
         <div style="flex:1">

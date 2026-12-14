@@ -64,9 +64,8 @@ Publique o site. Para desligar, volte para `''`: o site volta a ser só WhatsApp
 
 ## Regras de preço aplicadas no servidor
 
-- Atacado: 12 peças variadas ou mais → a sacola inteira no preço de atacado. Sem PIX extra e sem cupom.
-- PIX: 5% de desconto no varejo.
-- Cupom `WOLFIE10`: 10% no varejo, **não soma com o PIX** (vale o maior). Confirme se é essa a regra.
+- PIX: 5% de desconto.
+- Cupom `WOLFIE10`: 10%, **não soma com o PIX** (vale o maior). Confirme se é essa a regra.
 - Frete grátis no PAC a partir de R$ 399,90 (subtotal antes do desconto do PIX). Retirada só para Goiânia.
 
 ## Testes

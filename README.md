@@ -1,6 +1,9 @@
 # Wolfie — loja estática
 
-Front-end completo de e-commerce de moda (varejo + atacado), em **HTML + CSS + JS puro**.
+> **Atualização 14/12/2026:** a Wolfie não vende no atacado. Preço de atacado, meta de 12 peças e barra de atacado foram removidos do site e do checkout. Os trechos sobre atacado abaixo são históricos.
+
+
+Front-end completo de e-commerce de moda, em **HTML + CSS + JS puro**.
 Sem framework, sem build, sem `node_modules`. A única dependência externa são as fontes do
 Google (Poppins + Playfair Display).
 

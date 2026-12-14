@@ -53,7 +53,7 @@ export function montarPreferencia({ pedido, calc, cli, end, env }) {
     items: calc.linhas.map(l => ({
       id: `${l.ref}-${l.tamanho}`,
       title: `${l.nome} · ${l.cor} · ${l.tamanho}`,
-      description: calc.atacado ? 'Preço de atacado (12+ peças)' : calc.cupom ? `Cupom ${calc.cupom}` : calc.desconto ? '5% off no PIX' : 'Varejo',
+      description: calc.cupom ? `Cupom ${calc.cupom}` : calc.desconto ? '5% off no PIX' : 'Varejo',
       category_id: 'fashion',
       quantity: l.qty,
       unit_price: l.unitario,
@@ -76,7 +76,7 @@ export function montarPreferencia({ pedido, calc, cli, end, env }) {
     expires: true,
     expiration_date_to: new Date(Date.now() + 48 * 3600e3).toISOString(),
     metadata: {
-      pedido, metodo: calc.metodo, atacado: calc.atacado, pecas: calc.pecas, cupom: calc.cupom,
+      pedido, metodo: calc.metodo, pecas: calc.pecas, cupom: calc.cupom,
       cliente: { nome: cli.nome, email: cli.email, whatsapp: cli.telefone },
       entrega: {
         servico: calc.frete.nome, preco: calc.frete.preco, prazo: calc.frete.prazo,

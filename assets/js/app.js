@@ -7,40 +7,40 @@
 
 /* ---------- catálogo ----------
    Linha Wolfie: bodies e croppeds em malha poliamida.
-   varejo = preço vigente · de = preço cheio (riscado) · atacado = preço de fábrica (12+ peças)
+   varejo = preço vigente · de = preço cheio (riscado)
    parc = nº de parcelas sem juros exibido no card e na PDP */
 const CATALOG = {
   'body-basic': {
     name:'BODY BASIC', cat:'BODY', ref:'WF1001', ph:'g-blue', cor:'Azul bebê',
-    varejo:54.90, atacado:38.43, parc:6, peso:0.18,
+    varejo:54.90, parc:6, peso:0.18,
     cores:['Azul bebê','Preto','Off-white','Nude'],
     img:['assets/img/produtos/body-basic-1.jpg','assets/img/produtos/body-basic-2.jpg'],
     desc:'Body de alças largas e decote reto, o clássico da malha poliamida de segunda pele. Cava fechada, acompanha o corpo sem marcar e não sobe na cintura. Fechamento inferior com botões de pressão. Vai do jeans à alfaiataria.'
   },
   'cropped-multiformas': {
     name:'CROPPED MULTIFORMAS', cat:'CROPPED', ref:'WF1002', ph:'g-stone', cor:'Branco',
-    varejo:44.90, atacado:31.43, parc:3, peso:0.15,
+    varejo:44.90, parc:3, peso:0.15,
     cores:['Branco','Preto','Vinho'], forro:'na frente',
     img:['assets/img/produtos/cropped-multiformas-1.jpg','assets/img/produtos/cropped-multiformas-2.jpg'],
     desc:'Cropped frente única de amarrar no pescoço, com decote V profundo e costas nuas. As tiras permitem várias amarrações: no pescoço, cruzada ou em laço. Malha poliamida com elastano e forro na frente.'
   },
   'body-manga-longa': {
     name:'BODY MANGA LONGA', cat:'BODY', ref:'WF1003', ph:'g-navy', cor:'Marinho',
-    varejo:74.90, atacado:52.43, parc:6, peso:0.21,
+    varejo:74.90, parc:6, peso:0.21,
     cores:['Marinho','Preto','Off-white'], forro:'bojo removível',
     img:['assets/img/produtos/body-manga-longa-1.jpg','assets/img/produtos/body-manga-longa-2.jpg'],
     desc:'Body de manga longa com decote quadrado, alça larga e costas fechadas. Malha poliamida de segunda pele com elastano que veste justo sem apertar. Fechamento inferior com botões de pressão. Peça-base para o dia a dia e para a noite.'
   },
   'cropped-manguinha': {
     name:'CROPPED MANGUINHA', cat:'CROPPED', ref:'WF1004', ph:'g-red', cor:'Vermelho',
-    varejo:44.90, atacado:31.43, parc:3, peso:0.16,
+    varejo:44.90, parc:3, peso:0.16,
     cores:['Vermelho','Preto','Nude'],
     img:['assets/img/produtos/cropped-manguinha-1.jpg','assets/img/produtos/cropped-manguinha-2.jpg'],
     desc:'Cropped de manga curta e gola redonda, comprimento na cintura. Malha poliamida com elastano, toque macio e caimento colado ao corpo. Combina com calça de cintura alta, saia e short jeans.'
   },
   'body-costas-livres': {
     name:'BODY COSTAS LIVRES', cat:'BODY', ref:'WF1005', ph:'g-peach', cor:'Pêssego',
-    varejo:74.90, atacado:52.43, parc:6, peso:0.18,
+    varejo:74.90, parc:6, peso:0.18,
     cores:['Pêssego','Preto','Off-white'],
     img:['assets/img/produtos/body-costas-livres-1.jpg','assets/img/produtos/body-costas-livres-2.jpg'],
     desc:'Body de manga longa com decote canoa na frente e costas totalmente abertas, com tira fina de amarração na lombar. Malha poliamida de segunda pele com elastano. Fechamento inferior com botões de pressão. Discreto de frente, impactante de costas.'
@@ -52,7 +52,6 @@ const CATALOG = {
    Com a lista vazia, a seção de avaliações não aparece no site. */
 const REVIEWS = [];
 
-const META_ATACADO = 12;          // peças variadas para liberar preço de fábrica
 const FRETE_GRATIS = 399.90;      // varejo
 const CUPOM = {code:'WOLFIE10', off:.10};
 const WHATSAPP = '5562984088708';  // número da loja (DDI+DDD+número, só dígitos)
@@ -64,9 +63,9 @@ const brl = n => 'R$ ' + n.toFixed(2).replace('.', ',');
 const pix = n => n * .95;   // 5% no PIX
 const SITE = 'https://wolfiemoda.com/';
 const track = (ev, p) => window.WolfieTrack?.(ev, p);
-const gaItem = (id, qty=1, atacado=false) => {
+const gaItem = (id, qty=1) => {
   const p = CATALOG[id];
-  return {item_id:p.ref, item_name:p.name, item_category:p.cat, price:atacado ? p.atacado : p.varejo, quantity:qty};
+  return {item_id:p.ref, item_name:p.name, item_category:p.cat, price:p.varejo, quantity:qty};
 };
 
 /* cor: a escolhida na PDP; itens antigos da sacola (sem cor salva) caem na cor padrão */
@@ -91,11 +90,7 @@ const Cart = {
   remove(idx){ const i = this.read(); i.splice(idx,1); this.write(i); },
   pieces(){ return this.read().reduce((s,i) => s + i.qty, 0); },
   total(){
-    const wholesale = this.pieces() >= META_ATACADO;
-    return this.read().reduce((s,i) => {
-      const p = CATALOG[i.id];
-      return s + (wholesale ? p.atacado : p.varejo) * i.qty;
-    }, 0);
+    return this.read().reduce((s,i) => s + CATALOG[i.id].varejo * i.qty, 0);
   },
   paint(){
     const n = this.pieces();
@@ -117,10 +112,9 @@ document.addEventListener('wolfie:frete', e => { ultimoFrete = e.detail; });
 function checkoutWhatsApp(){
   const itens = Cart.read();
   if(!itens.length){ Toast.show('Sacola vazia', 'Adicione uma peça antes de finalizar'); return; }
-  const atacado = Cart.pieces() >= META_ATACADO;
   const total = Cart.total();
   const linhas = itens.map(i => {
-    const p = CATALOG[i.id]; const un = atacado ? p.atacado : p.varejo;
+    const p = CATALOG[i.id]; const un = p.varejo;
     return `• ${i.qty}x ${p.name} (${p.ref}) — tam. ${i.size} — cor ${corDo(i)} — ${brl(un)} cada = ${brl(un * i.qty)}`;
   });
   // nº curto para a loja localizar o pedido na conversa
@@ -133,13 +127,13 @@ function checkoutWhatsApp(){
   const msg = [
     `Olá, Wolfie! Quero finalizar meu pedido #${pedido}:`, '',
     ...linhas, '',
-    `Peças: ${Cart.pieces()}${atacado ? ' (preço de atacado)' : ''}`,
-    `Total: ${brl(total)}${atacado ? '' : ` · no PIX ${brl(pix(total))}`}`,
+    `Peças: ${Cart.pieces()}`,
+    `Total: ${brl(total)} · no PIX ${brl(pix(total))}`,
     ...frete, '',
     'Pode me passar o pagamento e o prazo de envio?',
     ...(o?.utm_source ? ['', `(origem: ${[o.utm_source, o.utm_campaign].filter(Boolean).join(' / ')})`] : [])
   ].join('\n');
-  track('begin_checkout', {value:total, transaction_id:pedido, items:itens.map(i => gaItem(i.id, i.qty, atacado))});
+  track('begin_checkout', {value:total, transaction_id:pedido, items:itens.map(i => gaItem(i.id, i.qty))});
   open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
 }
 
@@ -267,9 +261,8 @@ function initPDP(){
   $('.buy h1').textContent = p.name;
   const price = $('.price-main');
   price.firstChild.textContent = '\n        ' + brl(p.varejo) + '\n        ';
-  $('.price-pix', price).innerHTML = `<i data-ic="checkc"></i> ${brl(pix(p.varejo))} no PIX (5% off)`;
+  $('.price-pix', price).innerHTML = `<i data-ic="checkc"></i> ${brl(pix(p.varejo))} no PIX <em>economize ${brl(p.varejo - Math.round(pix(p.varejo) * 100) / 100)}</em>`;
   $('.inst b').textContent = `${p.parc}x de ${parcela}`;
-  $('.wholesale-hint b').textContent = `No atacado sai ${brl(p.atacado)}`;
   $$('[data-add],[data-buy],[data-produto]').forEach(el => {
     if('add' in el.dataset) el.dataset.add = id;
     if('buy' in el.dataset) el.dataset.buy = id;
@@ -301,7 +294,7 @@ function seoProduto(id, p){
   set('meta[name="twitter:title"]', 'content', titulo + ' — Wolfie');
   set('meta[property="og:image"]', 'content', SITE + p.img[0]);
   set('meta[name="twitter:image"]', 'content', SITE + p.img[0]);
-  set('meta[name="description"]', 'content', `${titulo} Wolfie por ${brl(p.varejo)} ou ${brl(p.atacado)} no atacado (12+ peças). ${p.desc.split('. ')[0]}.`);
+  set('meta[name="description"]', 'content', `${titulo} Wolfie por ${brl(p.varejo)}, ou ${brl(pix(p.varejo))} no PIX. ${p.desc.split('. ')[0]}.`);
   const lds = $$('script[type="application/ld+json"]');
   lds.forEach(s => {
     try{
@@ -515,20 +508,20 @@ function initBuy(){
   }
 }
 
-/* ---------- 10. carrinho: render + barra de atacado ---------- */
+/* ---------- 10. carrinho: render ---------- */
 function renderCart(){
   const list = $('#cart-list');
   if(!list) return;
   const items = Cart.read();
 
   list.innerHTML = items.length ? items.map((it, idx) => {
-    const p = CATALOG[it.id], wholesale = Cart.pieces() >= META_ATACADO;
+    const p = CATALOG[it.id];
     return `<div class="cart-item">
       <div class="ph grain ${p.ph}">${p.img ? `<img src="${p.img[0]}" alt="">` : ""}</div>
       <div class="cart-item__i">
         <b>${p.name} – ${it.size} / ${corDo(it)}</b>
         <span>${it.qty}x</span>
-        <em>${brl((wholesale ? p.atacado : p.varejo) * it.qty)}</em>
+        <em>${brl(p.varejo * it.qty)}</em>
       </div>
       <button class="trash" data-rm="${idx}" aria-label="Remover" data-ic="trash"></button>
     </div>`;
@@ -537,19 +530,6 @@ function renderCart(){
   initIcons(list);
   $$('[data-rm]', list).forEach(b => b.addEventListener('click', () => Cart.remove(+b.dataset.rm)));
 
-  // barra de progresso do atacado
-  const n = Cart.pieces(), falta = Math.max(0, META_ATACADO - n), pct = Math.min(100, n / META_ATACADO * 100);
-  const w = $('#wholesale');
-  if(w){
-    w.classList.toggle('is-done', !falta && n > 0);
-    $('#w-count').textContent = `${n}/${META_ATACADO}`;
-    $('#w-now').textContent   = `${n} ${n === 1 ? 'peça' : 'peças'}`;
-    $('#w-bar').style.width   = pct + '%';
-    $('#w-txt').innerHTML = falta
-      ? `Faltam <i>${falta} ${falta === 1 ? 'peça' : 'peças'}</i> para atacado`
-      : `Preço de atacado liberado 🎉`;
-    $('#w-sub').textContent = falta ? 'Adicione mais itens e economize!' : 'Todos os itens já estão com preço de fábrica.';
-  }
   $$('[data-cart-total]').forEach(el => el.textContent = brl(Cart.total()));
 }
 
@@ -566,14 +546,14 @@ function initCheckout(){
   }, 1800);
 
   // 2. resumo
-  const items = Cart.read(), wholesale = Cart.pieces() >= META_ATACADO;
+  const items = Cart.read();
   const total = Cart.total();
   $('#ck-prods').innerHTML = items.map(it => {
     const p = CATALOG[it.id];
     return `<div class="ck-prod">
       <div class="ph grain ${p.ph}">${p.img ? `<img src="${p.img[0]}" alt="">` : ""}</div>
       <div><b>${p.name} · ${it.size} / ${corDo(it).toUpperCase()}</b>
-      <em>${brl((wholesale ? p.atacado : p.varejo) * it.qty)}</em>
+      <em>${brl(p.varejo * it.qty)}</em>
       <span>Qtd: ${it.qty}</span></div></div>`;
   }).join('') || '<p style="font-size:13px;color:var(--muted)">Nenhum item na sacola.</p>';
   $('#ck-count').textContent = `Produtos (${items.length})`;
@@ -678,7 +658,6 @@ document.addEventListener('DOMContentLoaded', () => {
 window.WolfieCart = Cart;
 window.WolfieCor = corDo;            // cor do item da sacola              // exposto para o frete.js e para debug
 window.WolfieCatalog = CATALOG;        // preços e pesos
-window.WOLFIE_META_ATACADO = META_ATACADO;
 window.WolfieCheckout = checkoutWhatsApp; // pedido pelo WhatsApp
 window.WolfieIcons = initIcons;        // injeta SVG em conteúdo criado depois
 })();

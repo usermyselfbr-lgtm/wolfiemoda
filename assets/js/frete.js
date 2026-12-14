@@ -84,11 +84,7 @@ function pesoDosItens(itens){
 
 function valorDosItens(itens){
   const cat = window.WolfieCatalog || {};
-  const atacado = itens.reduce((s,i) => s + i.qty, 0) >= (window.WOLFIE_META_ATACADO || 12);
-  return itens.reduce((s,i) => {
-    const p = cat[i.id]; if(!p) return s;
-    return s + (atacado ? p.atacado : p.varejo) * i.qty;
-  }, 0);
+  return itens.reduce((s,i) => s + (cat[i.id]?.varejo || 0) * i.qty, 0);
 }
 
 /* ---------- 3. cotação por tabela de zona ---------- */
